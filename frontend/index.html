@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marvel NFT Marketplace | MG3012 Final Project</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Marvel:wght@400;700&family=Roboto:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/ethers@5.7.2/dist/ethers.umd.min.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Navigation Header -->
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo">
+                    <span class="logo-icon">🦸</span>
+                    <span class="logo-text">Marvel NFT Marketplace</span>
+                </div>
+                <div class="nav-right">
+                    <div id="walletInfo" class="wallet-info hidden">
+                        <div class="wallet-address">
+                            <span class="wallet-label">Hero Wallet:</span>
+                            <span id="walletAddress" class="address-text"></span>
+                        </div>
+                        <div class="wallet-balance">
+                            <span id="walletBalance" class="balance-text">0 ETH</span>
+                        </div>
+                    </div>
+                    <button id="connectWallet" class="btn btn-primary">
+                        <span class="btn-icon">⚡</span>
+                        <span>Connect Wallet</span>
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1 class="hero-title">Marvel NFT Marketplace</h1>
+                <p class="hero-subtitle">MG3012 Final Project | Taha Ahmed Minhas (22I-2272)</p>
+                <div class="hero-stats">
+                    <div class="stat-card">
+                        <div class="stat-value" id="tokenBalance">0</div>
+                        <div class="stat-label">HERO Tokens</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="nftCount">0</div>
+                        <div class="stat-label">Marvel NFTs</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Token Management Section -->
+            <section class="section">
+                <div class="section-header">
+                    <h2 class="section-title">
+                        <span class="title-icon">💎</span>
+                        Hero Token Management
+                    </h2>
+                    <p class="section-description">Manage your HERO tokens - mint, burn, and transfer powers</p>
+                </div>
+                
+                <div class="cards-grid">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Token Operations</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="form-group">
+                                <label class="form-label">Mint Tokens</label>
+                                <div class="input-group">
+                                    <input type="number" id="mintAmount" class="form-input" placeholder="Enter amount" min="1" step="1">
+                                    <button id="mintTokens" class="btn btn-action">
+                                        <span>Mint</span>
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Burn Tokens</label>
+                                <div class="input-group">
+                                    <input type="number" id="burnAmount" class="form-input" placeholder="Enter amount" min="1" step="1">
+                                    <button id="burnTokens" class="btn btn-danger">
+                                        <span>Burn</span>
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Transfer Tokens</label>
+                                <input type="text" id="transferTo" class="form-input" placeholder="Recipient address (0x...)" style="margin-bottom: 0.75rem;">
+                                <div class="input-group">
+                                    <input type="number" id="transferAmount" class="form-input" placeholder="Amount" min="1" step="1">
+                                    <button id="transferTokens" class="btn btn-action">
+                                        <span>Transfer</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Token Statistics</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="info-row">
+                                <span class="info-label">Total Supply</span>
+                                <span class="info-value" id="totalSupply">-</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">Max Supply</span>
+                                <span class="info-value" id="maxSupply">-</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">Remaining</span>
+                                <span class="info-value" id="remainingSupply">-</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">Your Balance</span>
+                                <span class="info-value highlight" id="tokenBalanceDisplay">0 HERO</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- NFT Section -->
+            <section class="section">
+                <div class="section-header">
+                    <h2 class="section-title">
+                        <span class="title-icon">🦸</span>
+                        Marvel NFT Collection
+                    </h2>
+                    <p class="section-description">Collect legendary Marvel heroes and villains as NFTs</p>
+                </div>
+                
+                <div class="cards-grid">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Mint New NFT</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="form-group">
+                                <label class="form-label">Hero Name</label>
+                                <input type="text" id="nftName" class="form-input" placeholder="e.g., Iron Man, Spider-Man">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Rarity Level</label>
+                                <select id="nftRarity" class="form-select">
+                                    <option value="0">Common Hero</option>
+                                    <option value="1">Rare Hero</option>
+                                    <option value="2">Epic Hero</option>
+                                    <option value="3">Legendary Hero</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Metadata URI</label>
+                                <input type="text" id="nftURI" class="form-input" placeholder="ipfs://... or https://...">
+                            </div>
+                            
+                            <div class="price-info">
+                                <span class="price-label">Mint Price:</span>
+                                <span class="price-value" id="mintPrice">0.01 ETH</span>
+                            </div>
+                            
+                            <button id="mintNFT" class="btn btn-primary btn-block">
+                                <span>Mint Marvel NFT</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">My Marvel Collection</h3>
+                            <span class="badge" id="nftCountBadge">0</span>
+                        </div>
+                        <div class="card-body">
+                            <div id="myNFTs" class="nft-grid">
+                                <div class="empty-state">
+                                    <span class="empty-icon">🦸</span>
+                                    <p class="empty-text">No Marvel NFTs owned</p>
+                                    <p class="empty-subtext">Mint your first hero to start your collection</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Marketplace Section -->
+            <section class="section">
+                <div class="section-header">
+                    <h2 class="section-title">
+                        <span class="title-icon">🏪</span>
+                        Hero Marketplace
+                    </h2>
+                    <p class="section-description">Trade Marvel NFTs with other heroes in the marketplace</p>
+                </div>
+                
+                <div class="cards-grid">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">List NFT for Sale</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="form-group">
+                                <label class="form-label">Token ID</label>
+                                <input type="number" id="listTokenId" class="form-input" placeholder="Enter token ID" min="1" step="1">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Price (HERO)</label>
+                                <input type="number" id="listPrice" class="form-input" placeholder="Enter price" min="1" step="0.01">
+                            </div>
+                            
+                            <div class="price-info">
+                                <span class="price-label">Listing Fee:</span>
+                                <span class="price-value" id="listingFee">0.001 ETH</span>
+                            </div>
+                            
+                            <button id="listNFT" class="btn btn-primary btn-block">
+                                <span>List Hero NFT</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Active Listings</h3>
+                        </div>
+                        <div class="card-body">
+                            <div id="activeListings" class="nft-grid">
+                                <div class="empty-state">
+                                    <span class="empty-icon">📋</span>
+                                    <p class="empty-text">No active listings</p>
+                                    <p class="empty-subtext">List a hero NFT to see it here</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <p class="footer-text">© 2024 Marvel NFT Marketplace</p>
+                <p class="footer-text">MG3012 Blockchain Final Project | Taha Ahmed Minhas (22I-2272)</p>
+            </div>
+        </footer>
+
+        <!-- Toast Notification -->
+        <div id="toast" class="toast hidden">
+            <div class="toast-content">
+                <span class="toast-icon" id="toastIcon">ℹ️</span>
+                <span class="toast-message" id="toastMessage"></span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Ensure ethers is loaded before our script
+        if (typeof ethers === 'undefined') {
+            console.error('ethers.js not loaded. Please refresh the page.');
+        }
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>

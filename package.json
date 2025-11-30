@@ -1,0 +1,31 @@
+{
+  "name": "mg3012-marvel-nft-marketplace",
+  "version": "1.0.0",
+  "description": "MG3012 Blockchain Final Project - Marvel NFT Marketplace with Custom ERC-20 Token and ERC-721 NFTs by Taha Ahmed Minhas (22I-2272)",
+  "main": "index.js",
+  "scripts": {
+    "compile": "hardhat compile",
+    "test": "hardhat test",
+    "deploy:sepolia": "hardhat run scripts/deploy.js --network sepolia",
+    "deploy:mumbai": "hardhat run scripts/deploy.js --network mumbai",
+    "node": "hardhat node"
+  },
+  "keywords": [
+    "blockchain",
+    "ethereum",
+    "nft",
+    "marketplace",
+    "web3"
+  ],
+  "author": "Taha Ahmed Minhas (22I-2272)",
+  "license": "MIT",
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^4.0.0",
+    "hardhat": "^2.19.0"
+  },
+  "dependencies": {
+    "@openzeppelin/contracts": "^5.0.0",
+    "dotenv": "^16.3.1"
+  }
+}
+

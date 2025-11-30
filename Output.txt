@@ -1,0 +1,37 @@
+PS C:\Users\Pc\Downloads\Blockchain Project\Blockchain Project> npm run deploy:sepolia
+
+> mg3012-marvel-nft-marketplace@1.0.0 deploy:sepolia
+> hardhat run scripts/deploy.js --network sepolia
+
+× Help us improve Hardhat with anonymous crash reports & basic usage data? (Y/n) · y
+🚀 Deploying Synthwave NFT Marketplace...
+
+Deploying contracts with account: 0x18750142415f72fA4F25cA7e0a91FCBF19a2DFEC
+Account balance: 42194724383017367
+
+📦 Deploying CyberpunkToken...
+✅ CyberpunkToken deployed to: 0x84f6a8770A9108275E3f2f3f8bc4d0bAD27bCe38
+
+📦 Deploying CyberpunkNFT...
+✅ CyberpunkNFT deployed to: 0x4628F6FA3e6Dd28164a25c0464E61867fBa2BBf7
+
+📦 Deploying Marketplace...
+✅ Marketplace deployed to: 0xD6C10C809BD6C0e8C9Dc9C5fAc514A0712eE4E3d
+
+🔐 Setting up permissions...
+✅ Marketplace approved for NFT transfers
+✅ Marketplace added as token minter
+
+============================================================
+📋 DEPLOYMENT SUMMARY
+============================================================
+Network: sepolia
+Deployer: 0x18750142415f72fA4F25cA7e0a91FCBF19a2DFEC
+
+Contract Addresses:
+  CyberpunkToken: 0x84f6a8770A9108275E3f2f3f8bc4d0bAD27bCe38
+  CyberpunkNFT: 0x4628F6FA3e6Dd28164a25c0464E61867fBa2BBf7
+  Marketplace: 0xD6C10C809BD6C0e8C9Dc9C5fAc514A0712eE4E3d
+============================================================
+
+✅ Addresses saved to deployment-addresses.json
